@@ -1,0 +1,51 @@
+## 4. Happy Number | Easy | https://leetcode.com/problems/happy-number/
+# Pattern: Digit extraction + cycle detection (set)
+#
+# Why a set?
+#   We keep replacing n with the sum of the squares of its digits.
+#   Only two things can happen:
+#     1. We reach 1                -> happy number -> return True
+#     2. We never reach 1          -> the numbers start REPEATING in a loop
+#        e.g. 2 -> 4 -> 16 -> 37 -> 58 -> 89 -> 145 -> 42 -> 20 -> 4 -> 16 ...
+#   Without a check, case 2 runs forever (Time Limit Exceeded).
+#
+#   The set stores every number we have already seen.
+#   If n appears again, we are going around in the same circle,
+#   so it can never reach 1 -> return False.
+#
+#   Why a set and not a list?
+#   "n in seen" is O(1) for a set but O(k) for a list (checks one by one).
+#
+# Why does it always repeat (never grow forever)?
+#   The sum of squared digits of a big number is much smaller than the number
+#   (e.g. 999 -> 81+81+81 = 243), so values stay small and must repeat sooner or later.
+#
+# Digit extraction:
+#   n % 10  -> read the last digit
+#   n //= 10 -> remove the last digit (forgetting this = infinite loop)
+#
+# Time: O(log n) per step  |  Space: O(number of values seen)
+class Solution(object):
+    def isHappy(self, n):
+        """
+        :type n: int
+        :rtype: bool
+        """
+        seen=set()
+        while n != 1: 
+            if n in seen:
+                return False 
+            seen.add(n)
+            sum1=0
+            while n>0:
+                d=n%10 
+                sum1+= d**2 
+                n=n//10
+            n=sum1 
+        if n== 1 :
+            return True 
+        return False
+
+
+
+        
