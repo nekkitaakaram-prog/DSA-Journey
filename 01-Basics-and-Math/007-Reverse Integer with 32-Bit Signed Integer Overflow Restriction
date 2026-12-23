@@ -1,0 +1,22 @@
+class Solution(object):
+    def reverse(self, x):
+
+        s=str(abs(x))
+        i=0 
+        j=len(s)-1 
+        arr=list(s)
+        while i<j:
+          arr[i],arr[j]=arr[j],arr[i]
+          i+=1 
+          j-=1 
+        rev=''.join(arr).lstrip('0')
+        limit=str(2**31) if x<0 else str(2**31-1)
+        if len(rev) > 10:
+            return 0 
+        if len(rev)==10 and rev >limit:
+            return 0 
+        result=int(rev or "0")
+        return -result if x<0 else result
+
+
+    
