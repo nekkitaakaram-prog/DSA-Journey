@@ -1,0 +1,19 @@
+class Solution(object):
+    def reverse(self, x):
+
+        s=str(abs(x))
+        i=0 
+        j=len(s)-1 
+        arr=list(s)
+        while i<j:
+          arr[i],arr[j]=arr[j],arr[i]
+          i+=1 
+          j-=1 
+        result= int("".join(arr))
+        if x<0:
+           result=-result 
+        
+        return result 
+
+
+    
