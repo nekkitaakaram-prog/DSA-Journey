@@ -1,0 +1,24 @@
+class Solution(object):
+    def countPrimes(self, n):
+        
+        def is_prime(num):
+            if num<=1:
+                return False 
+            for i in range(2,int((num)**0.5)+1):
+                if num%i==0:
+                    return False 
+            return True 
+        prime=[True]*n 
+        if n<=2:
+            return 0 
+        prime[0]=False 
+        prime[1]=False 
+        for j in range(2,int(n**0.5)+1):
+            if prime[j]:
+                for i in range(j*j,n,j):
+                    prime[i]=False 
+        count=0 
+        for j in range(n):
+            if prime[j]:
+                count+=1 
+        return count
